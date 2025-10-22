@@ -17,7 +17,8 @@ const galleryItems = [
   },
   {
     title: "Multi-Unit & HOA Communities",
-    description: "Capital improvements, common-area maintenance, and preventive programs for large portfolios.",
+    description:
+      "Comprehensive plumbing for apartment complexes, HOAs, and shared systems — preventive maintenance, rapid repairs, and capital improvement planning.",
     image:
       "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
     alt: "Townhome community with lush landscaping in Orange County.",

@@ -16,7 +16,7 @@ export const serviceCities: ServiceCity[] = [
     highlights: [
       "Westside & Eastside neighborhoods",
       "Newport-Mesa schools & campuses",
-      "Coastal rental properties and short-term stays",
+      "Coastal rental and vacation homes — seasonal maintenance and emergency service coverage.",
     ],
   },
   {

@@ -20,7 +20,7 @@ export default function TestimonialsCarousel() {
       <div className="mx-auto max-w-5xl px-6 text-center">
         <p className="text-sm uppercase tracking-[0.35rem] text-[#003E4F]">Testimonials</p>
         <h2 className="mt-4 text-3xl font-semibold text-[#0E1F24] md:text-4xl">
-          Coast-to-Campus Clients Back Us Up
+          Trusted by Homeowners and Property Managers Across Orange County
         </h2>
         <div className="relative mt-10 rounded-3xl border border-[#003E4F]/10 bg-[#F8F5EF] px-6 py-12 shadow-sm md:px-12">
           <p className="text-lg text-[#0E1F24] md:text-xl">&ldquo;{testimonial.quote}&rdquo;</p>
