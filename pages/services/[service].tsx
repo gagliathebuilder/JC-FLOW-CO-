@@ -3,7 +3,7 @@ import Link from "next/link";
 import Layout from "@/components/Layout";
 import SeoHead from "@/components/SeoHead";
 import { useCity } from "@/hooks/useCity";
-import { localBusinessSchema } from "@/lib/schema";
+import { localBusinessSchema, organizationSchema, plumbingServiceSchema } from "@/lib/schema";
 import { Service, services } from "@/data/services";
 
 type ServiceProps = {
@@ -12,11 +12,22 @@ type ServiceProps = {
 
 export default function ServiceDetail({ service }: ServiceProps) {
   const city = useCity("Orange County");
-  const schema = localBusinessSchema({
-    city,
-    url: `https://jcflow.co/services/${service.slug}`,
-    service: service.title,
-  });
+  const schema = [
+    localBusinessSchema({
+      city,
+      url: `https://jcflow.co/services/${service.slug}`,
+      service: service.title,
+    }),
+    organizationSchema({
+      url: "https://jcflow.co/",
+    }),
+    plumbingServiceSchema({
+      city,
+      serviceName: service.title,
+      url: `https://jcflow.co/services/${service.slug}`,
+      description: service.shortDescription,
+    }),
+  ];
 
   return (
     <Layout currentPath="/services" city={city}>

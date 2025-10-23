@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { useMemo } from "react";
 
@@ -22,15 +23,16 @@ export default function Hero({ city }: HeroProps) {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-[#003E4F] via-[#0E5360] to-[#8ED1C6] text-white">
-      <div
-        className="absolute inset-0 opacity-60 mix-blend-soft-light"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=80')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      />
+      <div className="absolute inset-0 opacity-60 mix-blend-soft-light">
+        <Image
+          src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2400&q=80"
+          alt="Coastal Orange County highway leading to the beach"
+          fill
+          priority
+          sizes="100vw"
+          className="h-full w-full object-cover object-center"
+        />
+      </div>
       <div className="absolute inset-0 bg-[#003E4F]/60" />
       <div className="relative mx-auto flex max-w-6xl flex-col gap-10 px-6 py-24 md:flex-row md:items-center md:justify-between md:py-32">
         <div className="max-w-xl">
@@ -43,15 +45,21 @@ export default function Hero({ city }: HeroProps) {
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href={CTA_PHONE}
-              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#003E4F] shadow-lg transition hover:shadow-xl"
+              className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#003E4F] shadow-lg transition hover:shadow-xl"
             >
-              Call (949) 437-2015
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#003E4F]/10 text-base" aria-hidden>
+                📞
+              </span>
+              <span>Call (949) 437-2015</span>
             </a>
             <Link
               href={CTA_QUOTE}
-              className="rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
+              className="inline-flex items-center gap-3 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
             >
-              Get a Free Quote
+              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 text-base" aria-hidden>
+                🧾
+              </span>
+              <span>Get a Free Quote</span>
             </Link>
           </div>
         </div>

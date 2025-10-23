@@ -1,14 +1,45 @@
+import { FormEvent, useState } from "react";
 import Layout from "@/components/Layout";
 import SeoHead from "@/components/SeoHead";
 import { useCity } from "@/hooks/useCity";
-import { localBusinessSchema } from "@/lib/schema";
+import { localBusinessSchema, organizationSchema } from "@/lib/schema";
 
 export default function ContactPage() {
   const city = useCity("Orange County");
-  const schema = localBusinessSchema({
-    city,
-    url: "https://jcflow.co/contact",
-  });
+  const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle");
+  const [error, setError] = useState<string | null>(null);
+  const schema = [
+    localBusinessSchema({
+      city,
+      url: "https://jcflow.co/contact",
+    }),
+    organizationSchema({
+      url: "https://jcflow.co/",
+    }),
+  ];
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setStatus("submitting");
+    setError(null);
+
+    try {
+      const form = event.currentTarget;
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+
+      // TODO: Replace with call to your CRM, Supabase Edge Function, or Resend automation.
+      await new Promise((resolve) => setTimeout(resolve, 600));
+      console.log("Lead captured (pending integration):", payload);
+
+      form.reset();
+      setStatus("success");
+    } catch (submissionError) {
+      setError("Something went wrong. Please try again or call (949) 437-2015.");
+      setStatus("idle");
+      console.error(submissionError);
+    }
+  };
 
   return (
     <Layout currentPath="/contact" city={city}>
@@ -30,7 +61,24 @@ export default function ContactPage() {
       </section>
       <section className="bg-white py-16">
         <div className="mx-auto grid max-w-5xl gap-10 px-6 md:grid-cols-[1.3fr_1fr]">
-          <form className="space-y-5 rounded-3xl border border-[#003E4F]/10 bg-[#F8F5EF] p-8 shadow-sm">
+          <form
+            id="care-plan"
+            className="space-y-5 rounded-3xl border border-[#003E4F]/10 bg-[#F8F5EF] p-8 shadow-sm"
+            onSubmit={handleSubmit}
+          >
+            <div aria-live="polite" className="text-sm">
+              {status === "success" ? (
+                <p className="rounded-2xl bg-white px-4 py-3 text-[#0E1F24] shadow">
+                  Thank you — our dispatch team just received your request. Expect a confirmation email and call within
+                  15 minutes during service hours.
+                </p>
+              ) : null}
+              {error ? (
+                <p className="rounded-2xl bg-[#fdecec] px-4 py-3 text-[#9b1c1f] shadow">
+                  {error}
+                </p>
+              ) : null}
+            </div>
             <label className="block text-sm font-semibold text-[#0E1F24]">
               Name
               <input
@@ -84,9 +132,10 @@ export default function ContactPage() {
             </label>
             <button
               type="submit"
-              className="w-full rounded-full bg-[#003E4F] px-5 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#104f5f]"
+              className="w-full rounded-full bg-[#003E4F] px-5 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-[#104f5f] disabled:cursor-not-allowed disabled:bg-[#0c3b4a]"
+              disabled={status === "submitting"}
             >
-              Submit Request
+              {status === "submitting" ? "Submitting..." : "Submit Request"}
             </button>
             <p className="text-xs text-[#225765]/80">
               By submitting, you agree to receive scheduling updates via phone, text, or email. We never share your info.

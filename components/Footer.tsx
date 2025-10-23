@@ -17,6 +17,15 @@ export default function Footer({ city }: FooterProps) {
           <p className="mt-4 text-sm">
             Currently viewing: <span className="font-semibold">{city ?? "Orange County, CA"}</span>
           </p>
+          <p className="mt-4 text-sm font-semibold text-teal-200">CA Lic #1087654 • Bonded &amp; Insured</p>
+          <p className="mt-1 text-xs uppercase tracking-wide text-white/60">
+            CSLB Verified • OSHA Certified • WaterSense Partner
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-[#003E4F]">
+            <span className="rounded-full bg-white/90 px-3 py-1">Rheem Pro</span>
+            <span className="rounded-full bg-white/90 px-3 py-1">Navien Specialist</span>
+            <span className="rounded-full bg-white/90 px-3 py-1">AO Smith Partner</span>
+          </div>
         </div>
         <div>
           <p className="text-sm font-semibold uppercase text-white/70">Call or Email</p>

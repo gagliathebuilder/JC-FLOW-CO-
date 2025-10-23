@@ -3,7 +3,7 @@ import Link from "next/link";
 import Layout from "@/components/Layout";
 import SeoHead from "@/components/SeoHead";
 import { useCity } from "@/hooks/useCity";
-import { localBusinessSchema } from "@/lib/schema";
+import { localBusinessSchema, organizationSchema, plumbingServiceSchema } from "@/lib/schema";
 import { ServiceCity, serviceCities } from "@/data/cities";
 import { featuredServices } from "@/data/services";
 
@@ -13,10 +13,21 @@ type LocationProps = {
 
 export default function LocationDetail({ city }: LocationProps) {
   const detectedCity = useCity(city.name);
-  const schema = localBusinessSchema({
-    city: city.name,
-    url: `https://jcflow.co/locations/${city.slug}`,
-  });
+  const schema = [
+    localBusinessSchema({
+      city: city.name,
+      url: `https://jcflow.co/locations/${city.slug}`,
+    }),
+    organizationSchema({
+      url: "https://jcflow.co/",
+    }),
+    plumbingServiceSchema({
+      city: city.name,
+      serviceName: `Plumbing Services in ${city.name}`,
+      url: `https://jcflow.co/locations/${city.slug}`,
+      description: city.description,
+    }),
+  ];
 
   return (
     <Layout currentPath={`/locations/${city.slug}`} city={detectedCity}>

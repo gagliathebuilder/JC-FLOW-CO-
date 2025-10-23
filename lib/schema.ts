@@ -6,9 +6,9 @@ type SchemaArgs = {
 
 export const localBusinessSchema = ({ city = "Orange County", url, service }: SchemaArgs) => ({
   "@context": "https://schema.org",
-  "@type": service ? "Plumber" : "LocalBusiness",
+  "@type": service ? ["Plumber", "LocalBusiness"] : ["Organization", "LocalBusiness"],
   name: "JC Flow Co.",
-  image: "https://images.unsplash.com/photo-1523419409543-0c1df022bdd1?auto=format&fit=crop&w=1200&q=80",
+  image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80",
   url,
   telephone: "+1-949-437-2015",
   address: {
@@ -33,4 +33,60 @@ export const localBusinessSchema = ({ city = "Orange County", url, service }: Sc
     "https://www.linkedin.com",
   ],
   serviceType: service ?? "Plumbing Services",
+});
+
+type OrganizationArgs = {
+  url: string;
+  logoUrl?: string;
+};
+
+export const organizationSchema = ({ url, logoUrl }: OrganizationArgs) => ({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "JC Flow Co.",
+  url,
+  logo:
+    logoUrl ??
+    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=600&q=80",
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      telephone: "+1-949-437-2015",
+      contactType: "customer service",
+      areaServed: "US-CA",
+      availableLanguage: ["English"],
+    },
+  ],
+  sameAs: [
+    "https://www.facebook.com",
+    "https://www.instagram.com",
+    "https://www.linkedin.com",
+  ],
+});
+
+type ServiceSchemaArgs = {
+  serviceName: string;
+  url: string;
+  description: string;
+  city?: string;
+};
+
+export const plumbingServiceSchema = ({
+  serviceName,
+  url,
+  description,
+  city = "Orange County",
+}: ServiceSchemaArgs) => ({
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: serviceName,
+  provider: {
+    "@type": ["Organization", "LocalBusiness"],
+    name: "JC Flow Co.",
+    areaServed: city,
+    url,
+    telephone: "+1-949-437-2015",
+  },
+  description,
+  areaServed: city,
 });

@@ -1,26 +1,20 @@
+import Image from "next/image";
 import Link from "next/link";
 
 const galleryItems = [
   {
     title: "Coastal Luxury Residences",
-    description: "Salt-air ready plumbing for Newport Beach, Corona Del Mar, and Balboa Peninsula estates.",
-    image:
-      "https://images.unsplash.com/photo-1505855755539-400b1d1ac94a?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/oc-coastal.png",
     alt: "Sunset over Orange County coastline homes with palm trees.",
   },
   {
     title: "Modern Irvine & Tustin Upgrades",
-    description: "Smart fixtures, water monitoring, and tankless conversions for contemporary inland homes.",
-    image:
-      "https://images.unsplash.com/photo-1616594039964-169eab821582?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/oc-modern.png",
     alt: "Open-concept kitchen with modern fixtures in an Orange County home.",
   },
   {
     title: "Multi-Unit & HOA Communities",
-    description:
-      "Comprehensive plumbing for apartment complexes, HOAs, and shared systems — preventive maintenance, rapid repairs, and capital improvement planning.",
-    image:
-      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1600&q=80",
+    image: "/images/oc-hoa.png",
     alt: "Townhome community with lush landscaping in Orange County.",
   },
 ];
@@ -51,18 +45,20 @@ export default function OrangeCountyGallery() {
           {galleryItems.map((item) => (
             <article
               key={item.title}
-              className="group relative overflow-hidden rounded-3xl border border-[#003E4F]/10 shadow-sm"
+              className="group relative h-[220px] overflow-hidden rounded-3xl border border-[#003E4F]/10 bg-black shadow-sm sm:h-[260px]"
             >
-              <div
-                className="absolute inset-0 bg-cover bg-center transition duration-700 group-hover:scale-105"
-                style={{ backgroundImage: `url(${item.image})` }}
-                role="img"
-                aria-label={item.alt}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+              <div className="absolute inset-0 transition duration-700 group-hover:scale-105">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="absolute inset-0 rounded-3xl bg-linear-to-t from-black/80 via-black/50 to-black/10" />
               <div className="relative flex h-full flex-col justify-end p-6 text-white">
-                <h3 className="text-xl font-semibold">{item.title}</h3>
-                <p className="mt-2 text-sm text-white/80">{item.description}</p>
+                <h3 className="text-xl font-semibold drop-shadow-[0_2px_8px_rgba(0,0,0,0.6)]">{item.title}</h3>
               </div>
             </article>
           ))}
